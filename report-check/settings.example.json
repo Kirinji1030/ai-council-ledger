@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/report-check/report-evidence-stop.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

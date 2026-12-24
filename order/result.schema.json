@@ -1,0 +1,17 @@
+{"type":"object","additionalProperties":false,
+ "required":["status","summary","changed_files","next_step","needs_decision","decision_reason","evidence","unverified"],
+ "properties":{
+  "status":{"type":"string","enum":["完了","要確認","失敗"]},
+  "summary":{"type":"string"},
+  "changed_files":{"type":"array","items":{"type":"string"}},
+  "next_step":{"type":"string"},
+  "needs_decision":{"type":"boolean"},
+  "decision_reason":{"type":"string"},
+  "evidence":{"type":"array","items":{"type":"object","additionalProperties":false,
+   "required":["claim","kind","ref","excerpt"],
+   "properties":{
+    "claim":{"type":"string"},
+    "kind":{"type":"string","enum":["url","command","screenshot","file"]},
+    "ref":{"type":"string"},
+    "excerpt":{"type":"string"}}}},
+  "unverified":{"type":"array","items":{"type":"string"}}}}

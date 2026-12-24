@@ -1,0 +1,45 @@
+{
+  "Claude": {
+    "cmd": [
+      "claude",
+      "-p",
+      "--output-format",
+      "json",
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{\"mcpServers\":{}}"
+    ],
+    "answer": "result"
+  },
+  "Codex": {
+    "cmd": [
+      "codex",
+      "exec",
+      "-s",
+      "read-only",
+      "-c",
+      "web_search=\"disabled\"",
+      "--skip-git-repo-check",
+      "-C",
+      "{tmp}",
+      "-o",
+      "{out}",
+      "{prompt}"
+    ],
+    "answer": "file"
+  },
+  "Gemini": {
+    "cmd": [
+      "agy",
+      "-p",
+      "{prompt}",
+      "--output-format",
+      "json",
+      "--settings",
+      "{\"permissions\":{\"allow\":[],\"deny\":[\"search_web\",\"read_file(*)\",\"read_url(*)\",\"write_file(*)\",\"command(*)\",\"execute_url(*)\",\"download_url(*)\",\"mcp(*)\"]}}"
+    ],
+    "answer": "response"
+  }
+}

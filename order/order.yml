@@ -1,0 +1,55 @@
+name: 依頼
+description: AI への依頼を1件ずつ書く。原文と完了の条件が空のまま始めない
+labels: ["order"]
+body:
+  - type: textarea
+    id: quote
+    attributes:
+      label: 原文
+      description: 依頼した人の言葉をそのまま（要約しない）
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 元の目的
+      description: （任意）原文から読み取った、この作業で実現したいこと。読み取った側の解釈だと分かるように書く
+  - type: textarea
+    id: decisions
+    attributes:
+      label: もう決まっていること
+      description: （任意）依頼した人が決めたことと、AI の解釈を分けて書く
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了の条件
+      description: 何がどうなれば完了か。実例を1つ添える
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: 確かめ方
+      description: どこで何を見て確かめるか
+  - type: dropdown
+    id: to
+    attributes:
+      label: 担当
+      options: [claude, codex, gemini, any]
+    validations:
+      required: true
+  - type: input
+    id: wait
+    attributes:
+      label: 止まりの目安
+      description: （任意）何時間動きが無ければ止まったと見なすか
+  - type: textarea
+    id: files
+    attributes:
+      label: 触ってよいファイル
+      description: （任意）リポジトリ内の相対パスをカンマか改行で区切る
+  - type: input
+    id: test
+    attributes:
+      label: テスト
+      description: （任意）通れば合格と見なすコマンドを1つ

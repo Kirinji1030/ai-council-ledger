@@ -1,0 +1,37 @@
+# 見本。拡張子が .example なので、このリポジトリでは動きません。動作も確かめていません。
+#
+# Issue に council のラベルを付けると、3つの CLI にログイン済みの自分の PC（self-hosted runner）で協議を回し、
+# 結果をコメントにします。必ず非公開のリポジトリで使ってください。公開のリポジトリで self-hosted runner を動かすと、
+# 知らない人の書いた変更が自分の PC で実行されるおそれがあります。
+name: council
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  council:
+    # 持ち主が付けたラベルだけで動かす
+    if: >-
+      github.event.label.name == 'council' &&
+      github.event.sender.login == github.repository_owner
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 協議して、結果をコメントにする
+        # Issue の本文は環境変数で渡す。シェルに直接展開すると、本文に書かれたコマンドが実行される
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s\n\n%s\n' "$TITLE" "$BODY" > topic.md
+          python3 council/council.py topic.md --out record.md || true
+          [ -s record.md ] && gh issue comment "$NUMBER" --repo "$REPO" --body-file record.md
